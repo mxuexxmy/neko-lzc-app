@@ -1,0 +1,38 @@
+{
+  "name": "Neko",
+  "package": "xyz.mxue.neko",
+  "description": "一个在 docker 中运行并使用 WebRTC 的自托管虚拟浏览器。",
+  "homepage": "https://github.com/m1k1o/neko",
+  "author": "m1k1o",
+  "app_features": [
+    "public_path"
+  ],
+  "subdomain": "neko",
+  "version": "0.0.1",
+  "public_paths": [
+    "/"
+  ],
+  "iconPath": "favicon.png",
+  "composePath": "docker-compose.yml",
+  "unsupported_platforms": [],
+  "lastRouteType": "from_compose",
+  "port_mappings": {
+    "neko_8080_8080": {
+      "use": true,
+      "type": "http",
+      "path": "/",
+      "targetPath": "/"
+    },
+    "neko_52000-52100_52000-52100": {
+      "use": true,
+      "type": "port",
+      "protocol": "udp"
+    }
+  },
+  "image_ghcr.io_m1k1o_neko_firefox_latest": {
+    "originalImage": "ghcr.io/m1k1o/neko/firefox:latest",
+    "pushTarget": "lazycat",
+    "newImageName": "registry.lazycat.cloud/mxuexxmy/m1k1o/neko/firefox:6ef382b783aeb89f",
+    "timestamp": "2025-04-05T01:57:25.811Z"
+  }
+}

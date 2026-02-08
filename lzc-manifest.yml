@@ -1,0 +1,29 @@
+lzc-sdk-version: "0.1"
+name: Neko
+package: xyz.mxue.neko
+version: 0.0.1
+description: 一个在 docker 中运行并使用 WebRTC 的自托管虚拟浏览器。
+homepage: https://github.com/m1k1o/neko
+author: m1k1o
+application:
+  subdomain: neko
+  background_task: false
+  multi_instance: false
+  gpu_accel: false
+  kvm_accel: false
+  usb_accel: false
+  routes:
+    - /=http://neko.xyz.mxue.neko.lzcapp:8080/
+  ingress:
+    - protocol: udp
+      publish_port: 52000-52100
+      service: neko
+services:
+  neko:
+    image: registry.lazycat.cloud/mxuexxmy/m1k1o/neko/firefox:6ef382b783aeb89f
+    environment:
+      - NEKO_DESKTOP_SCREEN=1920x1080@30
+      - NEKO_MEMBER_MULTIUSER_USER_PASSWORD=neko
+      - NEKO_MEMBER_MULTIUSER_ADMIN_PASSWORD=admin
+      - NEKO_WEBRTC_EPR=52000-52100
+      - NEKO_WEBRTC_ICELITE=1
